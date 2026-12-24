@@ -18,7 +18,7 @@ proyecto, con el proyecto en la raíz, que es lo que consumen los despliegues.
 | API de inferencia | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> | **ACTIVA** (ECS Express Mode sobre Fargate) |
 | Imagen del contenedor | `156576765268.dkr.ecr.us-east-2.amazonaws.com/aca1-riesgo:latest` | Publicada (linux/amd64) |
 | Frontend Svelte | <https://aca1-riesgo-entrega-tardia.amplify.app> | **ACTIVO** (app `aca1-riesgo-entrega-tardia`, entornos `preview` y `production`) |
-| Aplicación Streamlit | Streamlit Community Cloud | Pendiente de crear en la consola |
+| Aplicación Streamlit | <https://aca1-riesgo-entrega-tardia.streamlit.app> | **ACTIVA** (Streamlit Community Cloud, Python 3.12.16) |
 
 Comprobaciones hechas sobre la URL pública: `/api/salud` responde con los tres
 modelos, la SPA responde 200 con su título, los assets y las figuras cargan, y
@@ -32,6 +32,14 @@ API de ECS, `/figuras/…` carga (200, `image/png`) y la llamada a la API desde
 el origen `aca1-riesgo-entrega-tardia.amplify.app` no falla por CORS: el
 backend responde `access-control-allow-origin: *` tanto en el `GET` a
 `/api/meta` como en el preflight `OPTIONS` a `/api/predict`.
+
+Comprobaciones hechas sobre la app en Streamlit Cloud: el log de arranque
+registra el clon de la rama `aca1-aprendizaje-automatico`, la resolución de 45
+paquetes con las versiones fijadas en `requirements.txt` y el arranque de
+Uvicorn en el puerto 8501 sin errores; la interfaz renderiza completa
+(umbral 0,49 · tasa base 8,11 % · 96.470 órdenes) y la simulación se ejecutó
+en vivo desde la app publicada: **26,0 %** de probabilidad de entrega tardía,
+decisión «Sin retraso» y **+17,9 p.p.** frente a la tasa base.
 
 ---
 
@@ -328,6 +336,21 @@ CPU de 0,078 a 2 núcleos, memoria de 690 MB a 2,7 GB, almacenamiento hasta
 50 GB, **duerme a las 12 horas** sin tráfico (hay que despertarla con un clic),
 requiere permiso de administrador sobre el repositorio, se aloja en Estados
 Unidos sobre Debian 11 y acepta Git LFS.
+
+> **Estado: hecho.** La app está publicada en
+> **<https://aca1-riesgo-entrega-tardia.streamlit.app>** (subdominio
+> `aca1-riesgo-entrega-tardia`, Python 3.12.16, pública y *searchable*). El log
+> de arranque confirma que clonó la rama `aca1-aprendizaje-automatico`,
+> resolvió 45 paquetes con las versiones fijadas en `requirements.txt`
+> (scikit-learn 1.10.0, numpy 2.5.5, pandas 3.1.2, streamlit 1.68.0,
+> scipy 1.18.1, seaborn 0.13.2, matplotlib 3.11.2, joblib 1.6.0) y levantó
+> Uvicorn en el puerto 8501 sin errores.
+>
+> En el plan gratuito **no existe** la opción «Always on»: la consola de
+> Streamlit Cloud solo ofrece *General* (subdominio y versión de Python),
+> *Sharing* (visibilidad) y *Secrets*. Por eso la app se duerme a las 12 horas
+> sin tráfico y hay que despertarla con un clic. Para una sustentación,
+> abrirla unos minutos antes.
 
 ---
 

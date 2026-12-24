@@ -41,10 +41,11 @@ recalibrar antes de operar.
 | Rama de este proyecto | <https://github.com/Heri-valen/ACA1-EspecializacionIA/tree/aca1-aprendizaje-automatico> |
 | Notebook de Jupyter | <https://github.com/Heri-valen/ACA1-EspecializacionIA/blob/main/ACA1_AprendizajeAutomatico_ML/notebook/ACA1_Aprendizaje_Automatico.ipynb> |
 | Interfaz Svelte en vivo (AWS Amplify) | <https://aca1-riesgo-entrega-tardia.amplify.app> |
+| Aplicación Streamlit en vivo (Streamlit Cloud) | <https://aca1-riesgo-entrega-tardia.streamlit.app> |
 | API de inferencia (AWS ECS Fargate) | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> |
 
-El video en YouTube y la aplicación en Streamlit quedan pendientes de
-publicación; el póster los marca como *[PENDIENTE DE PUBLICACIÓN]*.
+El video en YouTube queda pendiente de publicación; el póster lo marca como
+*[PENDIENTE DE PUBLICACIÓN]*.
 
 ## Contenido
 
