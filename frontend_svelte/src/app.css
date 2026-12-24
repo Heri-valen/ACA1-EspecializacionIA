@@ -32,6 +32,24 @@
 }
 
 /* -------------------------------------------------------------------------- */
+/* Movimiento                                                                 */
+/* -------------------------------------------------------------------------- */
+@keyframes aparecer {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, 26px, 0) scale(1.07); }
+}
+
+@keyframes brillo {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* -------------------------------------------------------------------------- */
 /* Base                                                                       */
 /* -------------------------------------------------------------------------- */
 @layer base {
@@ -50,17 +68,7 @@
     min-height: 100vh;
     font-family: var(--font-sans);
     @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
-    background-image:
-      radial-gradient(70rem 32rem at 85% -10%, rgb(42 114 173 / 0.13), transparent 60%),
-      radial-gradient(50rem 30rem at -10% 20%, rgb(42 114 173 / 0.08), transparent 60%);
-    background-attachment: fixed;
     transition: background-color 240ms ease, color 240ms ease;
-  }
-
-  html[data-theme='oscuro'] body {
-    background-image:
-      radial-gradient(70rem 32rem at 85% -10%, rgb(42 114 173 / 0.22), transparent 60%),
-      radial-gradient(50rem 30rem at -10% 20%, rgb(56 189 248 / 0.10), transparent 60%);
   }
 
   ::selection {
@@ -75,11 +83,31 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Deslizador de rango                                                        */
-/* La pista se pinta con dos colores usando la variable --pct que el markup    */
-/* calcula según la posición del valor.                                       */
+/* Utilidades de movimiento                                                   */
+/* -------------------------------------------------------------------------- */
+@layer utilities {
+  .aparecer {
+    animation: aparecer 620ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  /* El ancho del medidor se anima al montar (@starting-style) y al cambiar. */
+  .medidor {
+    transition: width 820ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @starting-style {
+    .medidor {
+      width: 0%;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Componentes                                                                */
 /* -------------------------------------------------------------------------- */
 @layer components {
+  /* Deslizador de rango: la pista se pinta con dos colores usando la
+     variable --pct que el markup calcula según la posición del valor. */
   .slider {
     -webkit-appearance: none;
     appearance: none;
@@ -136,7 +164,11 @@
   }
 
   .slider:hover::-webkit-slider-thumb {
-    transform: scale(1.12);
+    transform: scale(1.14);
+  }
+
+  .slider:active::-webkit-slider-thumb {
+    transform: scale(1.22);
   }
 
   .slider:focus-visible {
@@ -173,5 +205,40 @@
   [data-theme='oscuro'] .slider::-moz-range-thumb {
     background: var(--color-slate-100);
     border-color: var(--color-marca-300);
+  }
+
+  /* Esqueleto de carga con barrido de brillo. */
+  .esqueleto {
+    position: relative;
+    overflow: hidden;
+    @apply rounded-xl bg-slate-200/70 dark:bg-slate-800;
+  }
+
+  .esqueleto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    animation: brillo 1.6s ease-in-out infinite;
+  }
+
+  [data-theme='oscuro'] .esqueleto::after {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.07), transparent);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Accesibilidad: si el sistema pide menos movimiento, se apaga la animación  */
+/* -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
