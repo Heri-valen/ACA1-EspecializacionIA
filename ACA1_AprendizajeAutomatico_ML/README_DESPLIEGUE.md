@@ -90,7 +90,7 @@ ACA1-EspecializacionIA/                   ← raíz del repositorio
 │       ├── amplify.yml                   ← copia del build spec
 │       ├── desplegar_aws.sh              ← script de despliegue en AWS
 │       └── requirements.txt
-└── ACA1_ComputacionNube_ADRES_AWS/      ← el ACA 1 del Grupo 5
+└── ACA1_ComputacionNube_ADRES_AWS/      ← el ACA 1 del Grupo 22
 ```
 
 **Sobre Git LFS:** `modelo_bosque.joblib` pesa 26 MB y queda por debajo del

@@ -1,4 +1,4 @@
-"""Genera el guion cronometrado del video de sustentación (ACA 1 - ESP326, Grupo 5).
+"""Genera el guion cronometrado del video de sustentación (ACA 1 - ESP326, Grupo 22).
 
 Fuente de cifras: ACA1_ComputacionNube_ADRES_AWS.docx (no se modifica).
 Salida: Guion_Video_ACA1_ESP326.docx
@@ -28,7 +28,7 @@ BLOQUES = [
         nombre="Apertura y problema de negocio",
         turnos=[dict(integ=REPARTOS[0], visual=(
             "Título del informe y sección 1 en pantalla. Entrada del equipo."), texto=(
-            "Buenas tardes, profesor. Grupo cinco de Computación en la nube. Sustentamos la "
+            "Buenas tardes, profesor. Grupo veintidós de Computación en la nube. Sustentamos la "
             "pre-validación documental del registro de cuentas bancarias de prestadores en "
             "la ADRES. La entidad paga a los prestadores. El trámite es virtual: se radica "
             "en los primeros veinte días del mes y tarda de diez a quince días. Esa demora "
@@ -172,7 +172,7 @@ def main():
 
     # ---------------------------------------------------------------- A) Portada
     heading(doc, "Guion del video de sustentación – ACA 1", nivel=1)
-    p(doc, "Computación en la nube para sistemas inteligentes (ESP326) – Grupo 5",
+    p(doc, "Computación en la nube para sistemas inteligentes (ESP326) – Grupo 22",
       negrita=True, alineacion="center", sangria=False, interlineado=1.15)
     p(doc, "Actividad de Construcción Aplicada 1 | CUN – Especialización en Inteligencia Artificial",
       alineacion="center", sangria=False, interlineado=1.15)

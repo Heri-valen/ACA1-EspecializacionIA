@@ -8,7 +8,7 @@ distinta:
 
 | Carpeta | Asignatura | Grupo | Producto principal |
 |---|---|---|---|
-| `ACA1_ComputacionNube_ADRES_AWS/` | Computación en la nube para sistemas inteligentes (ESP326) | **5** | Documento Word de 8 páginas de contenido + PDF, figura de arquitectura, guion del video de 5 min |
+| `ACA1_ComputacionNube_ADRES_AWS/` | Computación en la nube para sistemas inteligentes (ESP326) | **22** | Documento Word de 8 páginas de contenido + PDF, figura de arquitectura, guion del video de 5 min |
 | `ACA1_AprendizajeAutomatico_ML/` | Aprendizaje Automático y Redes Neuronales | **22** | Notebook ejecutada, póster infográfico A2, dos aplicaciones interactivas y guion del video de 4:30 |
 
 Integrantes: Anderson Javier Silva Fonseca · Heriberto Valencia Muñoz ·

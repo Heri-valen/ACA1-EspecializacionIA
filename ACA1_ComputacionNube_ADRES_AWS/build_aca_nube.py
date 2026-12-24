@@ -1,4 +1,4 @@
-"""Construye el ACA 1 de Computación en la Nube (ESP326, Grupo 5) — caso ADRES con AWS.
+"""Construye el ACA 1 de Computación en la Nube (ESP326, Grupo 22) — caso ADRES con AWS.
 
 Salida: ACA1_ComputacionNube_ADRES_AWS.docx (máximo 8 páginas de contenido).
 """
@@ -25,7 +25,7 @@ def portada(doc):
         alineacion="center", sangria=False, espacio_antes=40, interlineado=1.5)
     A.p(doc, "ACTIVIDAD DE CONSTRUCCIÓN APLICADA (ACA 1)", negrita=True, tam=16,
         alineacion="center", sangria=False, espacio_antes=6, interlineado=1.5)
-    A.p(doc, "Computación en la nube para sistemas inteligentes (ESP326) – Grupo 5",
+    A.p(doc, "Computación en la nube para sistemas inteligentes (ESP326) – Grupo 22",
         tam=12, alineacion="center", sangria=False, espacio_antes=4, interlineado=1.5)
     A.p(doc, "Docente: Héctor Jaime Estrada Toledo · Periodo: ESP35/II/2 · "
              "Apertura: 07/12/2026 · Cierre: 27/12/2026", tam=11,
