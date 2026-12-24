@@ -57,9 +57,9 @@ jobs:
           REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         run: |
           docker build \
-            -f ACA1_AprendizajeAutomatico_ML/deploy/Dockerfile \
+            -f deploy/Dockerfile \
             -t $REGISTRY/$ECR_REPOSITORY:latest \
-            ACA1_AprendizajeAutomatico_ML
+            .
           docker push $REGISTRY/$ECR_REPOSITORY:latest
 
       - name: Actualizar el servicio ECS Express Mode

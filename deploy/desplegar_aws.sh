@@ -99,13 +99,24 @@ echo "==> Preparando los roles IAM..."
 crear_rol "ecsTaskExecutionRole" "AmazonECSTaskExecutionRolePolicy" "ecs-tasks.amazonaws.com"
 crear_rol "ecsInfrastructureRoleForExpressServices" "AmazonECSInfrastructureRoleforExpressGatewayServices" "ecs.amazonaws.com"
 
+# Los roles son eventualmente consistentes: recién creados, ECS puede fallar
+# con "Cannot assume role" durante el primer minuto. Se espera antes de crear
+# el servicio.
+echo "==> Esperando 60 s a que los roles IAM se propaguen..."
+sleep 60
+
 # --------------------------------------------------------------------------- #
 # 6. Servicio ECS Express Mode
 # --------------------------------------------------------------------------- #
-if aws ecs describe-services --cluster default --services "${SERVICIO_ECS}" >/dev/null 2>&1; then
+ARN_SERVICIO="arn:aws:ecs:${REGION}:${CUENTA}:service/default/${SERVICIO_ECS}"
+
+if aws ecs describe-express-gateway-service --service-arn "${ARN_SERVICIO}" \
+     --region "${REGION}" >/dev/null 2>&1; then
   echo "==> El servicio ${SERVICIO_ECS} ya existe: se actualiza la imagen."
-  aws ecs update-service --cluster default --service "${SERVICIO_ECS}" \
-    --force-new-deployment >/dev/null
+  aws ecs update-express-gateway-service \
+    --service-arn "${ARN_SERVICIO}" \
+    --primary-container "image=${REGISTRO}:latest,containerPort=${PUERTO_APP}" \
+    --region "${REGION}"
 else
   echo "==> Creando el servicio ECS Express Mode ${SERVICIO_ECS}..."
   aws ecs create-express-gateway-service \
@@ -127,15 +138,20 @@ else
 fi
 
 echo "==> Estado del servicio (ACTIVE = sirviendo tráfico):"
-aws ecs describe-services --cluster default --services "${SERVICIO_ECS}" \
-  --query 'services[0].{estado:status,url:serviceUrl}' --output json
+aws ecs describe-express-gateway-service --service-arn "${ARN_SERVICIO}" \
+  --region "${REGION}" \
+  --query 'service.activeConfigurations[0].ingressPaths[0].endpoint' --output text
 
 cat <<'EOF'
 
 ==> Listo. Para ver la URL pública:
-    aws ecs describe-services --cluster default --services aca1-riesgo \
-      --query 'services[0].serviceUrl' --output text
+    aws ecs describe-express-gateway-service \
+      --service-arn arn:aws:ecs:<region>:<cuenta>:service/default/aca1-riesgo \
+      --query 'service.activeConfigurations[0].ingressPaths[0].endpoint' --output text
 
    Comprueba que responde:
     curl <URL>/api/salud
+
+   El aprovisionamiento tarda 3-5 minutos: la primera respuesta puede fallar
+   hasta que la tarea esté en marcha.
 EOF

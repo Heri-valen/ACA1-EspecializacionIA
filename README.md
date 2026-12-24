@@ -132,7 +132,7 @@ puntos de referencia semánticos (`header`, `main`, `aside`) presentes.
 ## Estructura del proyecto
 
 ```
-ACA1_AprendizajeAutomatico_ML/
+ACA1-EspecializacionIA/                    ← raíz de la rama aca1-aprendizaje-automatico
 ├── notebook/ACA1_Aprendizaje_Automatico.ipynb   # notebook ejecutado
 ├── construir_notebook.py                         # generador del notebook
 ├── modelos/                                      # joblib, csv y json del notebook
@@ -142,6 +142,7 @@ ACA1_AprendizajeAutomatico_ML/
 ├── frontend_svelte/                              # opción 2: frontend Svelte 5 (Vite)
 ├── backend_api/app_api.py                        # opción 2: API de inferencia
 ├── poster/                                       # póster infográfico (HTML + PDF A2)
+├── deploy/                                       # Dockerfile, build spec y script de AWS
 ├── datos/                                        # dataset Olist (9 CSV, 250 MB)
 └── .venv/
 ```

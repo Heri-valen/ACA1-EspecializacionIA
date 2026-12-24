@@ -43,23 +43,28 @@ falta versionar `dist/` en el repositorio.
 3. La estructura del repositorio, que es la que ven los servicios:
 
 ```
-ACA1-EspecializacionIA/                   ← raíz del repositorio
-├── amplify.yml                           ← build spec de AWS Amplify
-├── .github/workflows/deploy-ecs-express.yml
-├── ACA1_AprendizajeAutomatico_ML/
-│   ├── app/app.py                        ← entrypoint de Streamlit
-│   ├── backend_api/app_api.py            ← API FastAPI
-│   ├── modelos/                          ← los .joblib (26,4 MiB)
-│   ├── figuras/  capturas/
-│   ├── frontend_svelte/                  ← fuente del frontend
-│   │   └── amplify.jsonc                 ← configuración de build de Amplify (Gen 3)
-│   └── deploy/
-│       ├── Dockerfile                    ← imagen del backend + interfaz Svelte
-│       ├── amplify.yml                   ← copia del build spec
-│       ├── desplegar_aws.sh              ← script de despliegue en AWS
-│       └── requirements.txt
-└── ACA1_ComputacionNube_ADRES_AWS/      ← el ACA 1 del Grupo 5
+ACA1-EspecializacionIA/                   ← raíz de la rama aca1-aprendizaje-automatico
+├── app/app.py                        ← entrypoint de Streamlit
+├── backend_api/app_api.py            ← API FastAPI
+├── modelos/                          ← los .joblib (26,4 MiB)
+├── figuras/  capturas/
+├── frontend_svelte/                  ← fuente del frontend
+│   └── amplify.jsonc                 ← configuración de build de Amplify (Gen 3)
+├── deploy/
+│   ├── Dockerfile                    ← imagen del backend + interfaz Svelte
+│   ├── amplify.yml                   ← build spec de la consola clásica
+│   ├── desplegar_aws.sh              ← script de despliegue en AWS
+│   └── requirements.txt
+├── amplify.yml                       ← build spec de la consola clásica
+├── .streamlit/config.toml            ← tema de Streamlit (Streamlit Cloud)
+└── requirements.txt                  ← dependencias de Streamlit (Streamlit Cloud)
 ```
+
+> En la rama `main` del repositorio conviven los dos ACA 1 (este y el del
+> Grupo 5). Esta rama `aca1-aprendizaje-automatico` contiene **solo** el
+> proyecto de Aprendizaje Automático, con el proyecto en la raíz, que es lo que
+> espera Amplify (Root directory `frontend_svelte`) y Streamlit Community
+> Cloud (`app/app.py`).
 
 **Sobre Git LFS:** `modelo_bosque.joblib` pesa 26 MB y queda por debajo del
 límite de 100 MB por archivo de GitHub, así que se sube sin LFS. Si más adelante
@@ -179,7 +184,6 @@ aws sts get-caller-identity        # confirma la cuenta
 idempotente (crea lo que falte, no rompe lo que ya existe):
 
 ```bash
-cd ACA1_AprendizajeAutomatico_ML
 ./deploy/desplegar_aws.sh
 ```
 

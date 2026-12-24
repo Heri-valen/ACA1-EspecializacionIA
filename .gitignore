@@ -1,4 +1,4 @@
-# Ignoring
+# Entornos y dependencias que se reconstruyen, no se versionan.
 .venv/
 venv/
 __pycache__/
@@ -7,19 +7,31 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 
-# The public Olist dataset: recovered from the public Hugging Face mirror.
+# Dataset público: se descarga desde el espejo de Hugging Face.
+# Cached de una entrega a otra.
 datos/
 
-# npm dependencies.
-node_modules/
-.vite/
+# Dependencias de npm.
+frontend_svelte/node_modules/
+frontend_svelte/.vite/
 
-# La interfaz Svelte se compila en el despliegue (Docker / Amplify).
-frontend_svelte/dist/
-
-# Delivery package: it contains the repository itself.
-*.zip
-
-# Secrets: never uploaded to the repository.
+# Secretos: nunca subirlos al repositorio.
 .streamlit/secrets.toml
 .env
+
+# Exclusiones propias del repositorio completo.
+frontend_svelte/dist/
+*.zip
+
+# Otros proyectos que conviven en el espacio de trabajo local y no forman
+# parte de este repositorio (patrones anclados a la raíz).
+/ACA1_Habilidades_Gerenciales/
+/ACA1_IA_Transformacion_Digital/
+/ACA2_Habilidades_Gerenciales/
+/ACA2_IA_Transformacion_Digital/
+/Programa*
+/Proyecto1_IA_Transformacion_Digital/
+/Proyecto2_IA_Transformacion_Digital/
+/investigacion/
+/Datos_costos_IA_Colombia.xlsx
+/Investigacion_costos_IA_Colombia_2026.md
