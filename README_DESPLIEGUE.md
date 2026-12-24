@@ -17,7 +17,7 @@ proyecto, con el proyecto en la raíz, que es lo que consumen los despliegues.
 |---|---|---|
 | API de inferencia | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> | **ACTIVA** (ECS Express Mode sobre Fargate) |
 | Imagen del contenedor | `156576765268.dkr.ecr.us-east-2.amazonaws.com/aca1-riesgo:latest` | Publicada (linux/amd64) |
-| Frontend Svelte | AWS Amplify Hosting | Pendiente de crear en la consola |
+| Frontend Svelte | <https://aca1-riesgo-entrega-tardia.amplify.app> | **ACTIVO** (app `aca1-riesgo-entrega-tardia`, entornos `preview` y `production`) |
 | Aplicación Streamlit | Streamlit Community Cloud | Pendiente de crear en la consola |
 
 Comprobaciones hechas sobre la URL pública: `/api/salud` responde con los tres
@@ -25,6 +25,13 @@ modelos, la SPA responde 200 con su título, los assets y las figuras cargan, y
 `/api/predict` devuelve **las mismas probabilidades** que la ejecución local
 (0,5189820709155529 logística · 0,2992334363632427 bosque · 0,014432236514624042
 MLP).
+
+Comprobaciones hechas sobre el sitio en Amplify: responde 200 con el título
+*Riesgo de entrega tardía · ACA 1*, el bundle publicado apunta a la URL de la
+API de ECS, `/figuras/…` carga (200, `image/png`) y la llamada a la API desde
+el origen `aca1-riesgo-entrega-tardia.amplify.app` no falla por CORS: el
+backend responde `access-control-allow-origin: *` tanto en el `GET` a
+`/api/meta` como en el preflight `OPTIONS` a `/api/predict`.
 
 ---
 
@@ -229,10 +236,16 @@ mínimo 1 tarea y máximo 2, 0,5 vCPU y 1 GB de memoria.
 **Paso 3 — frontend Svelte en Amplify Hosting.** La consola actual de Amplify
 (Gen 3) se configura por *Build settings*, no con el build spec clásico:
 
+> **Estado: hecho.** La app `aca1-riesgo-entrega-tardia` está creada en
+> `us-east-2` (entornos `preview` y `production`) y publicada en
+> **<https://aca1-riesgo-entrega-tardia.amplify.app>**. La variable
+> `VITE_API_URL` quedó definida en los dos entornos y el sitio responde 200,
+> carga `/figuras/…` y consulta la API de ECS sin errores de CORS.
+
 1. En <https://console.aws.amazon.com/amplifygen3/create> se elige la región
    (la misma que el backend: `us-east-2`) y se conecta el repositorio
    `Heri-valen/ACA1-EspecializacionIA` (la cuenta de GitHub debe estar
-   autorizada en Amplify), rama `main`.
+   autorizada en Amplify), rama `aca1-aprendizaje-automatico`.
 2. En *Build settings → Build configuration*:
 
    | Campo | Valor |
@@ -267,6 +280,30 @@ mínimo 1 tarea y máximo 2, 0,5 vCPU y 1 GB de memoria.
    backend, el sitio se publica igual y la variable se añade después (la app
    carga los metadatos al abrirse).
 
+Los tres pasos se pueden hacer también por CLI, que es como se hizo el
+despliegue de este proyecto:
+
+```bash
+# 1. App + configuración (desde frontend_svelte/, donde está amplify.jsonc)
+aws amplifygen3 create --name aca1-riesgo-entrega-tardia --region us-east-2 --yes
+
+# 2. Variable de entorno en los dos entornos
+aws amplifygen3 var set VITE_API_URL https://<servicio-ecs>.on.aws \
+  --env production --env preview --region us-east-2
+
+# 3. Build local y subida de los artefactos ya compilados
+npm run build
+aws amplifygen3 deploy --prebuilt dist -e production --region us-east-2
+```
+
+> **Pendiente de un clic en GitHub.** Para que Amplify construya solo cada vez
+> que se haga `git push` (despliegue continuo), hay que instalar la app
+> *AWS Amplify* en la cuenta de GitHub `Heri-valen`
+> (<https://github.com/apps/aws-amplify/installations/new>, repositorio
+> `ACA1-EspecializacionIA`) y luego conectar el repositorio con
+> `aws amplifygen3 app edit --git https://github.com/Heri-valen/ACA1-EspecializacionIA --git-branch aca1-aprendizaje-automatico`.
+> Hasta ese momento el sitio publicado se actualiza con `deploy --prebuilt`.
+
 > **Si se usa la consola clásica de Amplify Hosting** (no la Gen 3), esa sí
 > usa el build spec `amplify.yml` que está en la raíz del repositorio, con
 > `baseDirectory: frontend_svelte/dist`. Son dos consolas distintas: el
@@ -282,8 +319,9 @@ frontend tarda **menos de un minuto**, así que entra de sobra en las 5
 vCPU-horas.
 
 **Paso 4 — aplicación Streamlit.** En <https://share.streamlit.io>: *Create app* →
-repositorio `Heri-valen/ACA1-EspecializacionIA`, rama `main`, *Main file path*
-`app/app.py`. En *Advanced settings* se fija el subdominio y Python 3.12. Límites
+repositorio `Heri-valen/ACA1-EspecializacionIA`, rama
+`aca1-aprendizaje-automatico`, *Main file path* `app/app.py`. En *Advanced
+settings* se fija el subdominio y Python 3.12. Límites
 verificados
 ([docs.streamlit.io](https://docs.streamlit.io/deploy/streamlit-community-cloud/status)):
 CPU de 0,078 a 2 núcleos, memoria de 690 MB a 2,7 GB, almacenamiento hasta
