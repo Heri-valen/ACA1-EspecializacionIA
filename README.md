@@ -132,7 +132,7 @@ puntos de referencia semánticos (`header`, `main`, `aside`) presentes.
 ## Estructura del proyecto
 
 ```
-ACA1-EspecializacionIA/                    ← raíz de la rama aca1-aprendizaje-automatico
+ACA1_AprendizajeAutomatico_ML/
 ├── notebook/ACA1_Aprendizaje_Automatico.ipynb   # notebook ejecutado
 ├── construir_notebook.py                         # generador del notebook
 ├── modelos/                                      # joblib, csv y json del notebook
@@ -142,7 +142,6 @@ ACA1-EspecializacionIA/                    ← raíz de la rama aca1-aprendizaje
 ├── frontend_svelte/                              # opción 2: frontend Svelte 5 (Vite)
 ├── backend_api/app_api.py                        # opción 2: API de inferencia
 ├── poster/                                       # póster infográfico (HTML + PDF A2)
-├── deploy/                                       # Dockerfile, build spec y script de AWS
 ├── datos/                                        # dataset Olist (9 CSV, 250 MB)
 └── .venv/
 ```
@@ -159,7 +158,7 @@ autenticación.
 |---|---|
 | Repositorio del equipo (los dos ACA 1) | <https://github.com/Heri-valen/ACA1-EspecializacionIA> |
 | Rama de este proyecto | <https://github.com/Heri-valen/ACA1-EspecializacionIA/tree/aca1-aprendizaje-automatico> |
-| Notebook de Jupyter | <https://github.com/Heri-valen/ACA1-EspecializacionIA/blob/main/ACA1_AprendizajeAutomatico_ML/notebook/ACA1_Aprendizaje_Automatico.ipynb> |
+| Notebook de Jupyter | [notebook/ACA1_Aprendizaje_Automatico.ipynb](https://github.com/Heri-valen/ACA1-EspecializacionIA/blob/main/ACA1_AprendizajeAutomatico_ML/notebook/ACA1_Aprendizaje_Automatico.ipynb) |
 | Interfaz Svelte en vivo (AWS Amplify) | <https://aca1-riesgo-entrega-tardia.amplify.app> |
 | Aplicación Streamlit en vivo (Streamlit Cloud) | <https://aca1-riesgo-entrega-tardia.streamlit.app> |
 | API de inferencia (AWS ECS Fargate) | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> |
