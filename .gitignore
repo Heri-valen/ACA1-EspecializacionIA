@@ -23,3 +23,16 @@ frontend_svelte/dist/
 # Secrets: never uploaded to the repository.
 .streamlit/secrets.toml
 .env
+
+# Otros proyectos que conviven en el espacio de trabajo local y no forman
+# parte de este repositorio (patrones anclados a la raíz).
+/ACA1_Habilidades_Gerenciales/
+/ACA1_IA_Transformacion_Digital/
+/ACA2_Habilidades_Gerenciales/
+/ACA2_IA_Transformacion_Digital/
+/Programa*
+/Proyecto1_IA_Transformacion_Digital/
+/Proyecto2_IA_Transformacion_Digital/
+/investigacion/
+/Datos_costos_IA_Colombia.xlsx
+/Investigacion_costos_IA_Colombia_2026.md
