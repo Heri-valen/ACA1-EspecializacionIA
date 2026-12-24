@@ -152,8 +152,22 @@ Dataset público **Brazilian E-Commerce (Olist)**: nueve tablas, 250 MB, descarg
 del espejo público de Hugging Face (`bulutttt/olist-raw-data`). No requiere
 autenticación.
 
-## Pendiente antes de la entrega
+## Enlaces públicos
 
-Los cuatro enlaces del póster (video en YouTube, aplicación, notebook y
-repositorio) están marcados como **[PENDIENTE DE PUBLICACIÓN]** y deben
-reemplazarse por las URL reales.
+El código está publicado en <https://github.com/Heri-valen/ACA1-EspecializacionIA>.
+Esos dos enlaces (notebook y repositorio) ya van reales en el póster; el video
+en YouTube y la aplicación en Streamlit quedan como **[PENDIENTE DE
+PUBLICACIÓN]** hasta que se publiquen.
+
+## Despliegue
+
+`README_DESPLIEGUE.md` documenta las tres rutas, con los costos verificados en
+las páginas oficiales de cada proveedor:
+
+- **AWS:** frontend Svelte en Amplify Hosting (plan Basic, USD 0) + API en ECS
+  Express Mode sobre Fargate (~USD 34,44/mes, cubiertos por los créditos del
+  Free Tier) + Streamlit en Streamlit Community Cloud (USD 0).
+- **Sin costo y sin tarjeta:** Render Free para la API y la interfaz Svelte,
+  Streamlit Community Cloud para la versión Streamlit.
+- **Portable:** la imagen de `deploy/Dockerfile` (multi-etapa) sirve en
+  cualquier PaaS con Docker.

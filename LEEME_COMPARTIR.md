@@ -83,6 +83,7 @@ recalibrar antes de operar.
 | `frontend_svelte/`, `backend_api/app_api.py` | **Opción 2:** frontend Svelte 5 (Vite) sobre una API de inferencia en Python |
 | `capturas/` | Capturas reales de las dos interfaces |
 | `poster/ACA1_Poster_Aprendizaje_Automatico.pdf` | Póster infográfico de **1 página A2** (420 × 594 mm) |
+| `deploy/` | Imagen Docker multi-etapa, build spec de AWS Amplify, script de despliegue en AWS (ECS Express Mode) y `README_DESPLIEGUE.md` con los costos verificados |
 | `Guion_Video_ACA1_Aprendizaje_Automatico.docx` / `.pdf` | Guion cronometrado de 4:30 (606 palabras a 135 ppm) |
 | `datos/` | **No incluido** (ver más abajo) |
 
@@ -145,15 +146,24 @@ funcionen sin tener que reentrenar ni volver a descargar los datos.
 
 ---
 
-## 5. Pendientes de publicación
+## 5. Enlaces públicos y pendientes de publicación
 
-Cuatro enlaces del póster y uno del documento de nube están marcados como
-pendientes y se sustituyen por la URL real una vez publicados:
+El código está publicado en un repositorio público:
 
-- Video de sustentación en YouTube (los dos ACA).
-- Aplicación publicada.
-- Notebook en repositorio.
-- Repositorio del código.
+**<https://github.com/Heri-valen/ACA1-EspecializacionIA>**
+
+Esos dos enlaces (notebook y repositorio) ya van reales en el póster. Quedan
+pendientes de pegarse cuando se publiquen:
+
+| Qué | Dónde | Estado |
+|---|---|---|
+| Video de sustentación en YouTube | los dos ACA (marcador en el documento de nube, casilla en el póster) | Pendiente |
+| Aplicación Streamlit publicada | casilla del póster | Pendiente |
+
+La guía `ACA1_AprendizajeAutomatico_ML/README_DESPLIEGUE.md` explica las tres
+rutas de publicación con sus costos verificados: AWS (Amplify + ECS Express
+Mode), Render + Streamlit Community Cloud (sin costo) y cualquier otro PaaS
+con Docker.
 
 ---
 
