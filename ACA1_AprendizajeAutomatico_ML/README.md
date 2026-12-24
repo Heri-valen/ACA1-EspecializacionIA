@@ -160,11 +160,12 @@ autenticación.
 | Rama de este proyecto | <https://github.com/Heri-valen/ACA1-EspecializacionIA/tree/aca1-aprendizaje-automatico> |
 | Notebook de Jupyter | <https://github.com/Heri-valen/ACA1-EspecializacionIA/blob/main/ACA1_AprendizajeAutomatico_ML/notebook/ACA1_Aprendizaje_Automatico.ipynb> |
 | Interfaz Svelte en vivo (AWS Amplify) | <https://aca1-riesgo-entrega-tardia.amplify.app> |
+| Aplicación Streamlit en vivo (Streamlit Cloud) | <https://aca1-riesgo-entrega-tardia.streamlit.app> |
 | API de inferencia (AWS ECS Fargate) | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> |
 
-El repositorio, el notebook y el despliegue en AWS ya están publicados; el video
-en YouTube y la aplicación en Streamlit quedan como **[PENDIENTE DE
-PUBLICACIÓN]** hasta que se publiquen.
+El repositorio, el notebook, las dos aplicaciones y la API ya están publicados;
+el video en YouTube queda como **[PENDIENTE DE PUBLICACIÓN]** hasta que se
+publique.
 
 ## Despliegue
 
