@@ -52,6 +52,7 @@ ACA1-EspecializacionIA/                   ← raíz del repositorio
 │   ├── modelos/                          ← los .joblib (26,4 MiB)
 │   ├── figuras/  capturas/
 │   ├── frontend_svelte/                  ← fuente del frontend
+│   │   └── amplify.jsonc                 ← configuración de build de Amplify (Gen 3)
 │   └── deploy/
 │       ├── Dockerfile                    ← imagen del backend + interfaz Svelte
 │       ├── amplify.yml                   ← copia del build spec
@@ -122,17 +123,18 @@ desde la CDN sin depender del backend.
 
 ### 2.3 Costo real del backend (verificado en la Price List API)
 
-Precios on-demand de `us-east-1`, extraídos de los archivos CSV oficiales de la
-AWS Price List (`OfferCode` AmazonECS y AWSELB, versión 20261210175500,
-publicación 2026-12-10):
+Precios on-demand de **`us-east-2` (Ohio)**, extraídos de los archivos CSV
+oficiales de la AWS Price List (`OfferCode` AmazonECS y AWSELB, versión
+20261210175500, publicación 2026-12-10). En `us-east-1` los valores son
+idénticos:
 
 | Recurso | SKU | Unidad | Precio |
 |---|---|---|---|
-| Fargate Linux — vCPU | `8CESGAFWKAJ98PME` | vCPU-hora | **USD 0,040480** |
-| Fargate Linux — memoria | `PBZNQUSEXZUC34C9` | GB-hora | **USD 0,004445** |
-| Fargate Linux — disco efímero | `7KPDPTDSCT4J3Z64` | GB-hora | USD 0,000111 |
-| Application Load Balancer | `37CUWUT8GSNQEPUV` | hora | **USD 0,0225** |
-| ALB — unidad de capacidad (LCU) | `P2XGEJ8N3KU52WA8` | LCU-hora | USD 0,008 |
+| Fargate Linux — vCPU | `UGSJ89BUWB7SMJ6A` | vCPU-hora | **USD 0,040480** |
+| Fargate Linux — memoria | `HH5EE3ZFWSFKGKWM` | GB-hora | **USD 0,004445** |
+| Fargate Linux — disco efímero | `WMTNJTQ9TGJXSFMD` | GB-hora | USD 0,000111 |
+| Application Load Balancer | `HCVPZW9WEWSJKJWJ` | hora | **USD 0,0225** |
+| ALB — unidad de capacidad (LCU) | `S3YDM2U7G69S4W5C` | LCU-hora | USD 0,008 |
 
 Costo mensual de una tarea de 0,5 vCPU y 1 GB corriendo 24/7 (730 h/mes):
 
@@ -169,8 +171,8 @@ de créditos cubren unos **5,8 meses** de servicio.
 **Paso 1 — credenciales en la CLI.** Con AWS CLI v2 instalado:
 
 ```bash
-aws login --region us-east-1      # abre el navegador y autoriza la sesión
-aws sts get-caller-identity       # confirma la cuenta
+aws login --region us-east-2       # abre el navegador y autoriza la sesión
+aws sts get-caller-identity        # confirma la cuenta
 ```
 
 **Paso 2 — backend en ECS Express Mode.** Todo el flujo está en un script
@@ -196,37 +198,52 @@ mínimo 1 tarea y máximo 2, 0,5 vCPU y 1 GB de memoria.
 > actualiza el servicio), pero requiere configurar el rol de OIDC de GitHub en
 > AWS. Para una entrega académica, el script local es más directo.
 
-**Paso 3 — frontend Svelte en Amplify Hosting.** En la consola de AWS:
+**Paso 3 — frontend Svelte en Amplify Hosting.** La consola actual de Amplify
+(Gen 3) se configura por *Build settings*, no con el build spec clásico:
 
-1. *Amplify → New app → Host a web app*.
-2. Conectar el repositorio `Heri-valen/ACA1-EspecializacionIA` (la cuenta de
-   GitHub debe estar autorizada en Amplify) y la rama `main`.
-3. En *Build settings* poner el build spec `amplify.yml`, que ya está en la
-   raíz del repositorio:
+1. En <https://console.aws.amazon.com/amplifygen3/create> se elige la región
+   (la misma que el backend: `us-east-2`) y se conecta el repositorio
+   `Heri-valen/ACA1-EspecializacionIA` (la cuenta de GitHub debe estar
+   autorizada en Amplify), rama `main`.
+2. En *Build settings → Build configuration*:
 
-```yaml
-version: 1
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - cd frontend_svelte && npm ci
-    build:
-      commands:
-        - cd frontend_svelte && npm run build
-      artifacts:
-        baseDirectory: frontend_svelte/dist
-        files:
-          - "**/*"
-  cache:
-    paths:
-      - frontend_svelte/node_modules/**/*
-  environmentVariables:
-    - VITE_API_URL
+   | Campo | Valor |
+   |---|---|
+   | **Root directory** | `frontend_svelte` |
+   | **Install command** | `npm ci` |
+   | **Build command** | `npm run build` |
+   | **Output directory** | `dist` |
+
+   Esos mismos valores están escritos en `frontend_svelte/amplify.jsonc`, que es
+   el archivo que Amplify lee desde la raíz de la app. Su contenido:
+
+```jsonc
+{
+  "name": "aca1-riesgo-entrega-tardia",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html"
+}
 ```
 
-4. En *Environment variables* añadir `VITE_API_URL` con la URL del servicio ECS
-   del paso 2 y volver a desplegar.
+   El *Root directory* tiene que ser `frontend_svelte` (no `./`), porque
+   `amplify.jsonc` se lee desde la raíz de la app y el `package.json` está
+   ahí. Vite escribe el sitio en `dist`, que es el directorio de salida que
+   Amplify detecta por defecto para proyectos Vite.
+
+3. En *Environment variables* añadir `VITE_API_URL` con la URL del servicio ECS
+   del paso 2 y volver a desplegar. Si se hace antes de tener la URL del
+   backend, el sitio se publica igual y la variable se añade después (la app
+   carga los metadatos al abrirse).
+
+> **Si se usa la consola clásica de Amplify Hosting** (no la Gen 3), esa sí
+> usa el build spec `amplify.yml` que está en la raíz del repositorio, con
+> `baseDirectory: frontend_svelte/dist`. Son dos consolas distintas: el
+> `amplify.yml` no aplica a la Gen 3 y el `amplify.jsonc` no aplica a la
+> clásica.
 
 Límites verificados del plan **Basic** de Amplify
 ([docs.aws.amazon.com/amplify/latest/userguide/pricing.html](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html)),

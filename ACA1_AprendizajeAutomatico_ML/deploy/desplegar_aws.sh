@@ -10,12 +10,16 @@
 #   ./desplegar_aws.sh                 # flujo completo
 #   REGION=us-east-1 ./desplegar_aws.sh
 #
+# La región por defecto es us-east-2 (Ohio), la misma en la que se crea la
+# app de Amplify Hosting; así el frontend y el backend quedan en la misma
+# región.
+#
 # Requisitos: AWS CLI con credenciales válidas (ver README_DESPLIEGUE.md),
 # Docker corriendo y el repositorio clonado.
 
 set -euo pipefail
 
-REGION="${REGION:-us-east-1}"
+REGION="${REGION:-us-east-2}"
 REPOSITORIO_ECR="${REPOSITORIO_ECR:-aca1-riesgo}"
 SERVICIO_ECS="${SERVICIO_ECS:-aca1-riesgo}"
 IMAGEN_LOCAL="aca1-riesgo"
