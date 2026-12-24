@@ -154,8 +154,15 @@ autenticación.
 
 ## Enlaces públicos
 
-El código está publicado en <https://github.com/Heri-valen/ACA1-EspecializacionIA>.
-Esos dos enlaces (notebook y repositorio) ya van reales en el póster; el video
+| Qué | Dónde |
+|---|---|
+| Repositorio del equipo (los dos ACA 1) | <https://github.com/Heri-valen/ACA1-EspecializacionIA> |
+| Rama de este proyecto | <https://github.com/Heri-valen/ACA1-EspecializacionIA/tree/aca1-aprendizaje-automatico> |
+| Notebook de Jupyter | <https://github.com/Heri-valen/ACA1-EspecializacionIA/blob/main/ACA1_AprendizajeAutomatico_ML/notebook/ACA1_Aprendizaje_Automatico.ipynb> |
+| Interfaz Svelte en vivo (AWS Amplify) | <https://aca1-riesgo-entrega-tardia.amplify.app> |
+| API de inferencia (AWS ECS Fargate) | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> |
+
+El repositorio, el notebook y el despliegue en AWS ya están publicados; el video
 en YouTube y la aplicación en Streamlit quedan como **[PENDIENTE DE
 PUBLICACIÓN]** hasta que se publiquen.
 
@@ -164,9 +171,9 @@ PUBLICACIÓN]** hasta que se publiquen.
 `README_DESPLIEGUE.md` documenta las tres rutas, con los costos verificados en
 las páginas oficiales de cada proveedor:
 
-- **AWS:** frontend Svelte en Amplify Hosting (plan Basic, USD 0) + API en ECS
-  Express Mode sobre Fargate (~USD 34,44/mes, cubiertos por los créditos del
-  Free Tier) + Streamlit en Streamlit Community Cloud (USD 0).
+- **AWS (desplegado):** frontend Svelte en Amplify Hosting (plan Basic, USD 0)
+  + API en ECS Express Mode sobre Fargate (~USD 34,44/mes, cubiertos por los
+  créditos del Free Tier) + Streamlit en Streamlit Community Cloud (USD 0).
 - **Sin costo y sin tarjeta:** Render Free para la API y la interfaz Svelte,
   Streamlit Community Cloud para la versión Streamlit.
 - **Portable:** la imagen de `deploy/Dockerfile` (multi-etapa) sirve en

@@ -72,6 +72,19 @@ retrasos (lift 4,00×). La validación temporal (entrenar 2017, probar 2018) dej
 el AUC en 0,668 / 0,639 / 0,634: el equipo lo declara como hallazgo y pide
 recalibrar antes de operar.
 
+**Enlaces públicos:**
+
+| Qué | Dónde |
+|---|---|
+| Repositorio del equipo (los dos ACA 1) | <https://github.com/Heri-valen/ACA1-EspecializacionIA> |
+| Rama de este proyecto | <https://github.com/Heri-valen/ACA1-EspecializacionIA/tree/aca1-aprendizaje-automatico> |
+| Notebook de Jupyter | <https://github.com/Heri-valen/ACA1-EspecializacionIA/blob/main/ACA1_AprendizajeAutomatico_ML/notebook/ACA1_Aprendizaje_Automatico.ipynb> |
+| Interfaz Svelte en vivo (AWS Amplify) | <https://aca1-riesgo-entrega-tardia.amplify.app> |
+| API de inferencia (AWS ECS Fargate) | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> |
+
+El video en YouTube y la aplicación en Streamlit quedan pendientes de
+publicación; el póster los marca como *[PENDIENTE DE PUBLICACIÓN]*.
+
 **Contenido de la carpeta:**
 
 | Ruta | Qué es |
