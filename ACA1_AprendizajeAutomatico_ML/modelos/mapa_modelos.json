@@ -1,0 +1,5 @@
+{
+  "Regresión logística": "logistica",
+  "Bosque aleatorio": "bosque",
+  "Red neuronal (MLP)": "mlp"
+}

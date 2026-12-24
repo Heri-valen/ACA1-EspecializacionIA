@@ -1,0 +1,113 @@
+{
+  "objetivo": "entrega_tardia (retraso > 0 días sobre la fecha estimada)",
+  "base_rate": 0.08112366538820359,
+  "n_observaciones": 96470,
+  "n_train": 77176,
+  "n_test": 19294,
+  "variables_numericas": [
+    "valor_items",
+    "flete",
+    "peso_total",
+    "volumen_total",
+    "n_items",
+    "n_vendedores",
+    "fotos_prom",
+    "payment_value",
+    "payment_installments",
+    "distancia_km",
+    "dias_promesa",
+    "dias_aprobacion",
+    "hora",
+    "dia_semana",
+    "mes",
+    "es_quinta",
+    "dias_al_viernes",
+    "retraso_hist_vendedor",
+    "dias_preparacion_vendedor",
+    "pedidos_vendedor_14d"
+  ],
+  "variables_categoricas": [
+    "product_category_name",
+    "payment_type",
+    "customer_state",
+    "seller_state"
+  ],
+  "modelos": {
+    "Bosque aleatorio": {
+      "accuracy": 0.8755571680315124,
+      "balanced_accuracy": 0.6715847232841915,
+      "precision": 0.3079044117647059,
+      "recall": 0.4281150159744409,
+      "f1": 0.3581929965249933,
+      "roc_auc": 0.7811462132132387,
+      "umbral_operativo": 0.48999999999999994,
+      "segundos_entrenamiento": 2.439261582999279
+    },
+    "Red neuronal (MLP)": {
+      "accuracy": 0.8529594692650565,
+      "balanced_accuracy": 0.6461805957892495,
+      "precision": 0.2478191911181602,
+      "recall": 0.3993610223642173,
+      "f1": 0.3058478101296795,
+      "roc_auc": 0.7484996063380209,
+      "umbral_operativo": 0.14999999999999997,
+      "segundos_entrenamiento": 2.7061296669999138
+    },
+    "Regresión logística": {
+      "accuracy": 0.7869804084171245,
+      "balanced_accuracy": 0.6210565638832569,
+      "precision": 0.17110364435254588,
+      "recall": 0.4230031948881789,
+      "f1": 0.24365108575634892,
+      "roc_auc": 0.6981958225517044,
+      "umbral_operativo": 0.6,
+      "segundos_entrenamiento": 0.38521208399924944
+    }
+  },
+  "validacion_temporal": {
+    "Regresión logística": {
+      "roc_auc_temporal": 0.633876000590512,
+      "f1_temporal": 0.18388129182426535,
+      "recall_temporal": 0.19174757281553398,
+      "precision_temporal": 0.17663499161542762
+    },
+    "Bosque aleatorio": {
+      "roc_auc_temporal": 0.6678354931027901,
+      "f1_temporal": 0.031291738217897345,
+      "recall_temporal": 0.016585760517799353,
+      "precision_temporal": 0.2760942760942761
+    },
+    "Red neuronal (MLP)": {
+      "roc_auc_temporal": 0.6390676574857902,
+      "f1_temporal": 0.08725893139424597,
+      "recall_temporal": 0.055825242718446605,
+      "precision_temporal": 0.19971056439942114
+    }
+  },
+  "top_variables": [
+    "dias_promesa",
+    "mes",
+    "customer_state_MG",
+    "dias_aprobacion",
+    "es_quinta",
+    "customer_state_PR",
+    "dia_semana",
+    "customer_state_DF"
+  ],
+  "top_categorias": [
+    "cama_mesa_banho",
+    "beleza_saude",
+    "esporte_lazer",
+    "informatica_acessorios",
+    "moveis_decoracao",
+    "utilidades_domesticas",
+    "relogios_presentes",
+    "telefonia",
+    "automotivo",
+    "brinquedos",
+    "cool_stuff",
+    "ferramentas_jardim"
+  ],
+  "ganancia_top20": 0.5782747603833865,
+  "tasa_segmento1": 0.3243523316062176
+}

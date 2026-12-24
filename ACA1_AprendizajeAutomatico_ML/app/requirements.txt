@@ -1,0 +1,12 @@
+# ACA 1 - Aprendizaje Automático y Redes Neuronales
+# Aplicación interactiva (Streamlit) para el riesgo de entrega tardía.
+# Versiones verificadas con las que se entrenaron y guardaron los modelos.
+
+streamlit==1.68.0
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2

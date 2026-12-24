@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ACA 1 — Aprendizaje Automático y Redes Neuronales</title>
+<style>
+  @page { size: 420mm 594mm; margin: 0; }
+
+  :root{
+    --azul:#123a5e;      --azul-claro:#1c5c8f;  --azul-palido:#e8f1f8;
+    --rojo:#c0392b;      --verde:#1e7a46;       --naranja:#d97606;
+    --gris:#5b6770;      --linea:#d4dde4;       --fondo:#f6f8fa;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    width:420mm; height:594mm;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:#17242e; background:#fff;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+
+  body{ display:flex; flex-direction:column; }
+
+  /* ---------------- ENCABEZADO ---------------- */
+  header{
+    background:linear-gradient(135deg,var(--azul) 0%,var(--azul-claro) 100%);
+    color:#fff; padding:6mm 9mm 5mm; border-bottom:2.2mm solid var(--naranja);
+  }
+  header .kicker{
+    font-size:8pt; letter-spacing:.16em; text-transform:uppercase;
+    color:#ffd9a8; font-weight:700; margin-bottom:1.5mm;
+  }
+  header h1{ font-size:23pt; line-height:1.05; font-weight:800; letter-spacing:-.01em; }
+  header h2{ font-size:11pt; font-weight:400; margin-top:1.8mm; color:#dceaf6; line-height:1.25; }
+  header .cun{
+    margin-top:2.6mm; padding-top:2.2mm; border-top:.35mm solid rgba(255,255,255,.32);
+    font-size:8.4pt; color:#eaf2f9; line-height:1.45;
+  }
+  header .cun b{ color:#fff; }
+  .integrantes{ display:flex; flex-wrap:wrap; gap:1.6mm 3mm; margin-top:2.4mm; }
+  .integrantes span{
+    font-size:8.6pt; background:rgba(255,255,255,.14); border:.3mm solid rgba(255,255,255,.35);
+    padding:.9mm 2.4mm; border-radius:6mm; color:#fff;
+  }
+
+  /* ---------------- CUERPO ---------------- */
+  main{
+    flex:1; display:grid; gap:3.5mm; padding:4mm 6mm 3mm;
+    grid-template-columns:repeat(12,1fr);
+    grid-template-rows:auto auto auto;
+  }
+  .bloque{
+    background:var(--fondo); border:.35mm solid var(--linea); border-radius:3mm;
+    padding:3.2mm 3.6mm;
+  }
+  .bloque h3{
+    font-size:10.4pt; color:var(--azul); font-weight:800; letter-spacing:.02em;
+    text-transform:uppercase; margin-bottom:2mm;
+    padding-bottom:1.4mm; border-bottom:.5mm solid var(--azul);
+  }
+  .bloque h3 .ico{ margin-right:1.5mm; }
+  .r2a{ grid-column:1 / span 4; }  .r2b{ grid-column:5 / span 4; }  .r2c{ grid-column:9 / span 4; }
+  .r3a{ grid-column:1 / span 8; }  .r3b{ grid-column:9 / span 4; }
+  .r4a{ grid-column:1 / span 6; }  .r4b{ grid-column:7 / span 6; }
+
+  p{ font-size:8.6pt; line-height:1.38; margin-bottom:1.8mm; }
+  p:last-child{ margin-bottom:0; }
+  ul{ margin:0 0 1.8mm 4.5mm; }
+  li{ font-size:8.6pt; line-height:1.34; margin-bottom:1mm; }
+  b,strong{ color:var(--azul); }
+  .cifra{ font-weight:800; color:var(--rojo); }
+
+  .etiqueta{
+    display:inline-block; font-size:7.4pt; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase; padding:.6mm 1.8mm; border-radius:1.5mm;
+    background:var(--azul-palido); color:var(--azul); margin-bottom:1.2mm;
+  }
+  .etiqueta.verde{ background:#e3f3ea; color:var(--verde); }
+  .etiqueta.roja{ background:#fbe9e6; color:var(--rojo); }
+  .etiqueta.naranja{ background:#fdf0dd; color:#9a5b04; }
+
+  table{ width:100%; border-collapse:collapse; margin-bottom:1.8mm; }
+  th{
+    background:var(--azul); color:#fff; font-size:7.5pt; font-weight:700;
+    text-align:left; padding:1.3mm 1.6mm; line-height:1.18;
+  }
+  td{
+    font-size:7.8pt; padding:1.2mm 1.6mm; border-bottom:.25mm solid var(--linea);
+    line-height:1.22; vertical-align:top;
+  }
+  tr:nth-child(even) td{ background:#fff; }
+  tr.gDestacado td{ background:#fdf3e3; font-weight:700; }
+  .num{ text-align:right; font-variant-numeric:tabular-nums; }
+
+  figure{ margin:0 0 1.6mm; }
+  figure img{ width:100%; display:block; border:.25mm solid var(--linea); border-radius:1.5mm; }
+  figcaption{ font-size:7.2pt; color:var(--gris); margin-top:.7mm; line-height:1.28; }
+  .dos{ display:grid; grid-template-columns:1fr 1fr; gap:3mm; align-items:start; }
+
+  .cifras{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.2mm; margin-bottom:2mm; }
+  .cifra-caja{
+    background:#fff; border:.35mm solid var(--linea); border-left:1.3mm solid var(--naranja);
+    border-radius:2mm; padding:1.8mm 2mm; text-align:center;
+  }
+  .cifra-caja .v{ font-size:14pt; font-weight:800; color:var(--azul); line-height:1; }
+  .cifra-caja .t{ font-size:7.2pt; color:var(--gris); margin-top:1mm; line-height:1.22; }
+
+  .nota{
+    background:#fff; border-left:1.3mm solid var(--azul-claro); padding:1.8mm 2.2mm;
+    font-size:7.7pt; line-height:1.32; margin-top:1.6mm; border-radius:0 2mm 2mm 0;
+  }
+  .nota.verde{ border-left-color:var(--verde); }
+  .nota.roja{ border-left-color:var(--rojo); }
+  .nota.naranja{ border-left-color:var(--naranja); }
+
+  svg{ display:block; width:100%; height:auto; }
+
+  .captura{ border:.3mm solid #c8ccd1; border-radius:2mm; overflow:hidden; background:#fff; }
+  .captura img{ width:100%; display:block; }
+  .app-marco{
+    background:#fff; border:.35mm solid var(--linea); border-radius:2.5mm;
+    padding:2mm; margin-bottom:1.8mm;
+  }
+
+  /* ---------------- PIE ---------------- */
+  footer{
+    background:var(--azul); color:#e8f0f7; padding:4mm 8mm 4.5mm;
+    display:grid; grid-template-columns:1.05fr 1fr 1.35fr; gap:6mm;
+  }
+  footer h4{
+    font-size:8.4pt; color:#ffd9a8; text-transform:uppercase; letter-spacing:.1em;
+    margin-bottom:1.6mm;
+  }
+  footer p, footer li{ font-size:7.4pt; line-height:1.38; color:#dce8f2; }
+  footer ul{ margin:0 0 0 4mm; }
+  footer code{ font-family:"Courier New",monospace; font-size:7pt; color:#fff; }
+  .enlace{
+    display:block; font-family:"Courier New",monospace; font-size:7pt;
+    background:rgba(255,255,255,.12); border:.3mm dashed rgba(255,255,255,.4);
+    padding:1.2mm 2mm; margin-bottom:1.2mm; border-radius:1.5mm; color:#fff;
+  }
+  .refs li{ margin-bottom:.6mm; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Proyecto integrador · ACA N.º 1 · Especialización en Inteligencia Artificial</div>
+  <h1>Aprendizaje Automático &amp; Redes Neuronales</h1>
+  <h2>Predicción de la entrega tardía en comercio electrónico: comparación de 3 modelos de machine learning y dos despliegues interactivos (Streamlit y Svelte 5)</h2>
+  <div class="cun">
+    <b>Corporación Unificada Nacional de Educación Superior — CUN</b> | Escuela de Ingeniería | Especialización en Inteligencia Artificial<br>
+    <b>Asignatura:</b> Aprendizaje Automático &nbsp;·&nbsp; <b>Grupo:</b> 22 &nbsp;·&nbsp; <b>Docente:</b> Hamilton Rivera Flor &nbsp;·&nbsp; <b>Tema del catálogo:</b> 3 — ERP &amp; SCM (tiempos de entrega y gestión logística)
+  </div>
+  <div class="integrantes">
+    <span>Anderson Javier Silva Fonseca</span>
+    <span>Heriberto Valencia Muñoz</span>
+    <span>Juan Diego Rubio Yasno</span>
+    <span>Lina María Bastidas Figueroa</span>
+    <span>Lizanyury Blanco Gaián</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ FILA 2 · A ============ -->
+<section class="bloque r2a">
+    <h3><span class="ico">🎯</span>Objetivo y situación problema</h3>
+
+    <p><span class="etiqueta">Objetivo general</span></p>
+    <p>Predecir, con tres modelos de aprendizaje automático comparados entre sí, la probabilidad de que una orden de comercio electrónico se entregue con retraso, y convertir el resultado en una simulación interactiva que ordene la cola de revisión.</p>
+
+    <p><span class="etiqueta roja">Situación problema</span></p>
+    <p>En el corpus de <b>96.470 órdenes</b> el <span class="cifra">8,11 %</span> se entregó con retraso. El operador no puede revisarlas todas a tiempo, y el esfuerzo se reparte por orden de llegada en lugar de por riesgo. Pregunta orientadora del ACA: <i>¿cómo transformar volúmenes de datos empresariales de cadena de suministro en conocimiento predictivo y presentarlo en una interfaz interactiva accesible para la toma de decisiones?</i></p>
+
+    <div class="cifras">
+      <div class="cifra-caja"><div class="v">8,11 %</div><div class="t">tasa base de entrega tardía</div></div>
+      <div class="cifra-caja"><div class="v">96.470</div><div class="t">órdenes integradas</div></div>
+      <div class="cifra-caja"><div class="v">24</div><div class="t">variables de modelado</div></div>
+    </div>
+
+    <figure>
+      <img src="../figuras/fig02_objetivo_descartado.png" alt="Base rate del objetivo descartado frente al objetivo adoptado">
+      <figcaption><b>Figura 2.</b> Por qué se descartó la fuga de clientes (Tema 2 del catálogo): con solo <b>1,29 %</b> de clientes que repiten, el problema es degenerado y no produce decisiones. Con <b>8,11 %</b> de retrasos (Tema 3, ERP y SCM) el modelo sí es utilizable.</figcaption>
+    </figure>
+
+    <div class="nota naranja">
+      <b>Decisión documentada:</b> el equipo midió la tasa base de los dos objetivos candidatos <i>antes</i> de modelar, y esa medición es la que cambió el alcance del ACA. No se modeló un fenómeno que no existía.
+    </div>
+  </section>
+
+<!-- ============ FILA 2 · B ============ -->
+<section class="bloque r2b">
+    <h3><span class="ico">🗄️</span>Arquitectura de datos</h3>
+    <p>Nueve tablas públicas del dataset <i>Brazilian E-Commerce (Olist)</i>, 250 MB, unidas por sus claves reales. De ahí salen las 24 variables del modelo.</p>
+
+    <svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">
+      <defs>
+        <marker id="fl" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#1c5c8f"/>
+        </marker>
+      </defs>
+      <g font-size="10.5" fill="#17242e">
+        <rect x="6" y="10"  width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="26">customers</text>
+        <rect x="6" y="40"  width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="56">orders</text>
+        <rect x="6" y="70"  width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="86">order_items</text>
+        <rect x="6" y="100" width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="116">products</text>
+        <rect x="6" y="130" width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="146">product_category</text>
+        <rect x="6" y="160" width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="176">order_payments</text>
+        <rect x="6" y="190" width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="206">sellers</text>
+        <rect x="6" y="220" width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="236">order_reviews</text>
+        <rect x="6" y="250" width="150" height="24" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1"/>
+        <text x="14" y="266">geolocation</text>
+      </g>
+      <g font-size="9" fill="#5b6770" font-style="italic">
+        <text x="162" y="26">cliente</text>
+        <text x="162" y="56">operación</text>
+        <text x="162" y="86">líneas de pedido</text>
+        <text x="162" y="116">atributos</text>
+        <text x="162" y="146">categoría</text>
+        <text x="162" y="176">pago</text>
+        <text x="162" y="206">vendedor</text>
+        <text x="162" y="236">señales</text>
+        <text x="162" y="266">geografía</text>
+      </g>
+      <g stroke="#1c5c8f" stroke-width="1.2" fill="none" marker-end="url(#fl)">
+        <path d="M160,22 C185,22 190,60 212,60"/>
+        <path d="M160,52 C185,52 190,60 212,60"/>
+        <path d="M160,82 C185,82 190,60 212,60"/>
+        <path d="M160,112 C185,112 190,60 212,60"/>
+        <path d="M160,142 C185,142 190,60 212,60"/>
+        <path d="M160,172 C185,172 190,60 212,60"/>
+        <path d="M160,202 C185,202 190,60 212,60"/>
+        <path d="M160,232 C185,232 190,60 212,60"/>
+        <path d="M160,262 C185,262 190,60 212,60"/>
+      </g>
+      <rect x="216" y="26" width="176" height="68" rx="5" fill="#123a5e"/>
+      <text x="304" y="52" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">Integración</text>
+      <text x="304" y="70" font-size="9.5" fill="#cfe2f1" text-anchor="middle">join por order_id,</text>
+      <text x="304" y="83" font-size="9.5" fill="#cfe2f1" text-anchor="middle">seller_id y zip_prefix</text>
+      <path d="M396,60 L436,60" stroke="#1c5c8f" stroke-width="1.6" fill="none" marker-end="url(#fl)"/>
+      <rect x="440" y="10" width="196" height="104" rx="5" fill="#fff" stroke="#d97606" stroke-width="1.4"/>
+      <text x="538" y="30" font-size="11" fill="#123a5e" text-anchor="middle" font-weight="bold">Limpieza e ingeniería</text>
+      <text x="452" y="48" font-size="9" fill="#17242e">· nulos y duplicados</text>
+      <text x="452" y="63" font-size="9" fill="#17242e">· fechas de entrega y pago</text>
+      <text x="452" y="78" font-size="9" fill="#17242e">· distancia vendedor-cliente</text>
+      <text x="452" y="93" font-size="9" fill="#17242e">· historial del vendedor (sin fuga)</text>
+      <text x="452" y="108" font-size="9" fill="#17242e">· 20 numéricas + 4 categóricas</text>
+      <path d="M538,118 L538,142" stroke="#1c5c8f" stroke-width="1.6" fill="none" marker-end="url(#fl)"/>
+      <rect x="216" y="146" width="420" height="56" rx="5" fill="#e3f3ea" stroke="#1e7a46" stroke-width="1.4"/>
+      <text x="426" y="168" font-size="11.5" fill="#14532d" text-anchor="middle" font-weight="bold">Tabla de modelado · 96.470 órdenes × 24 variables</text>
+      <text x="426" y="186" font-size="9.5" fill="#1e7a46" text-anchor="middle">Variable objetivo: entrega tardía (retraso &gt; 0 días) · 8,11 % de positivos</text>
+      <rect x="216" y="214" width="420" height="42" rx="4" fill="#fbe9e6" stroke="#c0392b" stroke-width="1"/>
+      <text x="228" y="231" font-size="9.5" fill="#c0392b" font-weight="bold">Criterio de no-fuga aplicado al corpus:</text>
+      <text x="228" y="246" font-size="9" fill="#17242e">las reseñas se excluyen (se generan después de la entrega) y el historial del vendedor usa</text>
+      <text x="228" y="258" font-size="9" fill="#17242e">shift(1), de modo que el pedido en curso nunca forma parte de su propio historial.</text>
+      <rect x="216" y="266" width="420" height="42" rx="4" fill="#fff" stroke="#d4dde4" stroke-width="1"/>
+      <text x="228" y="283" font-size="9.5" fill="#123a5e" font-weight="bold">Train 2017 → prueba 2018 (validación temporal):</text>
+      <text x="228" y="298" font-size="9" fill="#17242e">se conserva la partición aleatoria 80/20 para comparar los tres modelos y, además,</text>
+      <text x="228" y="310" font-size="9" fill="#17242e">se evalúa fuera del período de entrenamiento; la caída de desempeño se reporta como hallazgo.</text>
+    </svg>
+
+    <div class="nota verde">
+      <b>Por qué el objetivo se midió antes de modelar:</b> la tasa base es la línea de comparación de todo el trabajo. Si el fenómeno fuera del 1 %, ningún modelo daría una ganancia operativa; con 8,11 %, el 20 % de las órdenes priorizadas concentra el 57,8 % de los retrasos.
+    </div>
+  </section>
+
+<!-- ============ FILA 2 · C ============ -->
+<!-- ============ FILA 2 · C ============ -->
+  <section class="bloque r2c">
+    <h3><span class="ico">🤖</span>Los tres modelos y su justificación</h3>
+    <table>
+      <thead>
+        <tr><th>Modelo</th><th>Familia</th><th>Por qué se incluye</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Regresión logística</b></td><td>Lineal</td>
+          <td>Línea base <b>interpretable</b>: los coeficientes dicen qué empuja el retraso.</td>
+        </tr>
+        <tr>
+          <td><b>Bosque aleatorio</b></td><td>Ensamble</td>
+          <td>Captura no linealidades e interacciones (distancia × peso, carga del vendedor × día).</td>
+        </tr>
+        <tr>
+          <td><b>Red neuronal (MLP)</b></td><td>Red neuronal</td>
+          <td>Referencia para comprobar si la estructura no lineal aporta sobre el bosque.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><span class="etiqueta">Evaluación comparativa (prueba, 19.294 órdenes)</span></p>
+    <table>
+      <thead>
+        <tr><th>Modelo</th><th class="num">AUC</th><th class="num">F1</th><th class="num">Recall</th><th class="num">Prec.</th><th class="num">Umbral</th></tr>
+      </thead>
+      <tbody>
+        <tr class="gDestacado"><td>Bosque aleatorio</td><td class="num">0,781</td><td class="num">0,358</td><td class="num">0,428</td><td class="num">0,308</td><td class="num">0,49</td></tr>
+        <tr><td>Red neuronal (MLP)</td><td class="num">0,748</td><td class="num">0,306</td><td class="num">0,399</td><td class="num">0,248</td><td class="num">0,15</td></tr>
+        <tr><td>Regresión logística</td><td class="num">0,698</td><td class="num">0,244</td><td class="num">0,423</td><td class="num">0,171</td><td class="num">0,60</td></tr>
+      </tbody>
+    </table>
+
+    <p><span class="etiqueta verde">Lo que el modelo explica</span></p>
+    <p>La importancia por permutación sobre el conjunto de prueba coloca el <b>plazo prometido de entrega</b> como primera variable (+0,0245 de caída en AUC al permutarla), seguido del <b>mes</b>, el <b>estado del comprador</b> y los <b>días hasta la aprobación del pago</b>. Coincide con los coeficientes estandarizados de la regresión logística, que es el control interpretable del experimento.</p>
+
+    <div class="nota">
+      <b>El umbral no es 0,5.</b> En un problema desbalanceado el punto de operación debe elegirse con datos: aquí se calibró por validación cruzada fuera de muestra sobre el conjunto de entrenamiento y luego se aplicó intacto al conjunto de prueba, para comparar los tres modelos en su mejor punto sin fuga.
+    </div>
+  </section>
+
+
+<!-- ============ FILA 3 · A ============ -->
+<section class="bloque r3a">
+    <h3><span class="ico">📊</span>Resultados cuantitativos y ganancia operativa</h3>
+    <div class="dos">
+      <figure>
+        <img src="../figuras/fig05_roc_pr.png" alt="Curvas ROC y precisión-recall">
+        <figcaption><b>Figura 5.</b> Curvas ROC y de precisión-recall de los tres modelos sobre el conjunto de prueba. La ventaja del bosque es visible en toda la curva y crece en el tramo de alta exhaustividad, que es donde opera el punto de decisión.</figcaption>
+      </figure>
+      <figure>
+        <img src="../figuras/fig09_ganancia.png" alt="Curva de ganancia acumulada">
+        <figcaption><b>Figura 9.</b> Ganancia acumulada: revisando primero el 20 % de las órdenes se captura el <b>57,8 %</b> de los retrasos (lift 2,85 frente a la selección aleatoria, que es la línea punteada).</figcaption>
+      </figure>
+    </div>
+    <div class="dos" style="margin-top:1.5mm;">
+      <figure>
+        <img src="../figuras/fig04_metricas.png" alt="Métricas comparativas de los tres modelos">
+        <figcaption><b>Figura 4.</b> Comparación de los tres modelos en el punto de operación elegido y tiempo de entrenamiento en CPU (12 núcleos).</figcaption>
+      </figure>
+      <figure>
+        <img src="../figuras/fig06_explicabilidad.png" alt="Coeficientes e importancia de variables">
+        <figcaption><b>Figura 6.</b> Variables que más explican el retraso: coeficientes estandarizados de la regresión logística (a) e importancia por permutación del bosque (b).</figcaption>
+      </figure>
+    </div>
+    <div class="nota verde">
+      <b>La ganancia importa más que el AUC.</b> Ordenando por probabilidad de retraso y revisando primero el 10 % de las órdenes se atrapa el <b>40,0 %</b> de los retrasos con un lift de <b>4,00×</b>: el valor operativo del modelo está en la concentración del esfuerzo de revisión, no en clasificar cada orden de forma aislada.
+    </div>
+  </section>
+
+<!-- ============ FILA 3 · B ============ -->
+<section class="bloque r3b">
+    <h3><span class="ico">✅</span>Conclusiones</h3>
+    <ul>
+      <li><b>El problema era el objetivo, no el algoritmo.</b> Medir la tasa base antes de modelar cambió la solución: la fuga de clientes (1,29 %) se descartó por degenerada y el retraso en la entrega (8,11 %) dio un modelo utilizable.</li>
+      <li><b>El bosque aleatorio gana, y la red neuronal no aporta.</b> AUC 0,781 frente a 0,748 (MLP) y 0,698 (logística). El MLP se conserva en el entregable porque la comparación era el objetivo del ACA, pero no se recomienda para producción.</li>
+      <li><b>El valor está en la ganancia, no en el AUC.</b> Priorizando el 10 % de las órdenes se captura el 40,0 % de los retrasos (lift 4,00×): es una decisión de concentración de esfuerzo.</li>
+      <li><b>La calibración del umbral es una decisión, no un parámetro.</b> Fijarlo en 0,5 habría ocultado el desempeño real de los tres modelos en un problema donde la clase positiva es minoritaria.</li>
+      <li><b>La validación temporal es el hallazgo honesto.</b> Entrenando en 2017 y probando en 2018 el AUC cae a 0,668 (bosque), 0,639 (MLP) y 0,634 (logística): antes de operar hace falta recalibrar con datos del período de destino.</li>
+      <li><b>El modelo ordena, la persona decide.</b> La salida es una priorización de la cola de revisión con la evidencia que la sustenta; la decisión de despacho sigue correspondiendo a la persona responsable.</li>
+    </ul>
+
+    <div class="nota roja">
+      <b>Lo que queda pendiente:</b> publicar los enlaces públicos de este póster (video, app, notebook y repositorio), recalibrar el modelo con casos confirmados y repetir la validación sobre un período posterior a 2018 antes de cualquier uso operativo.
+    </div>
+  </section>
+
+<!-- ============ FILA 4 · A ============ -->
+<section class="bloque r4a">
+    <h3><span class="ico">💻</span>Dos interfaces interactivas sobre los mismos modelos</h3>
+    <p>El despliegue se entrega en <b>dos versiones equivalentes</b>, ambas conectadas a los mismos artefactos del notebook: una aplicación de <b>Streamlit</b> y un <b>frontend en Svelte 5</b> que consume una API de inferencia en Python. La versión Svelte existe para quien prefiera una interfaz propia compilada y separada del servicio de Python.</p>
+    <div class="dos">
+      <figure>
+        <div class="captura"><img src="../capturas/captura_app_01_resultado.png" alt="Resultado de la simulación en la app de Streamlit"></div>
+        <figcaption><b>Versión 1 · Streamlit.</b> La app carga el preprocesador y los tres modelos guardados y simula la decisión en tiempo real: probabilidad, nivel de riesgo y recomendación operativa. El modelo por defecto en pantalla es el bosque aleatorio, con su umbral de 0,49.</figcaption>
+      </figure>
+      <figure>
+        <div class="captura"><img src="../capturas/captura_svelte_02_curvas.png" alt="Resultado de la simulación en el frontend Svelte"></div>
+        <figcaption><b>Versión 2 · Svelte 5.</b> Interfaz propia compilada con Vite que consume la API de inferencia (<code>POST /api/predict</code>) y los metadatos del proyecto (<code>GET /api/meta</code>). Misma lógica, mismos umbrales, mismos resultados, y un tema claro/oscuro conmutable.</figcaption>
+      </figure>
+    </div>
+    <div class="nota naranja">
+      <b>Coherencia entre entregables:</b> ninguna de las dos interfaces recalcula cifras. Todos los números que muestran salen de los artefactos que genera el notebook, de modo que póster, notebook y las dos apps cuentan la misma historia.
+    </div>
+  </section>
+
+<!-- ============ FILA 4 · B ============ -->
+<section class="bloque r4b">
+    <h3><span class="ico">🔄</span>Diagrama de flujo del método</h3>
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">
+      <defs>
+        <marker id="f2" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+          <path d="M0,0 L0,7 L9,3.5 z" fill="#1c5c8f"/>
+        </marker>
+      </defs>
+      <rect x="4"   y="16" width="100" height="52" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1.2"/>
+      <text x="54" y="36" font-size="10.5" font-weight="bold" fill="#123a5e" text-anchor="middle">1. Fuentes</text>
+      <text x="54" y="51" font-size="9" fill="#17242e" text-anchor="middle">9 tablas Olist</text>
+      <text x="54" y="63" font-size="9" fill="#17242e" text-anchor="middle">250 MB</text>
+
+      <rect x="120" y="16" width="100" height="52" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1.2"/>
+      <text x="170" y="36" font-size="10.5" font-weight="bold" fill="#123a5e" text-anchor="middle">2. Integración</text>
+      <text x="170" y="51" font-size="9" fill="#17242e" text-anchor="middle">joins y geolocaliza</text>
+      <text x="170" y="63" font-size="9" fill="#17242e" text-anchor="middle">96.470 órdenes</text>
+
+      <rect x="236" y="16" width="100" height="52" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1.2"/>
+      <text x="286" y="36" font-size="10.5" font-weight="bold" fill="#123a5e" text-anchor="middle">3. Variables</text>
+      <text x="286" y="51" font-size="9" fill="#17242e" text-anchor="middle">24 predictores</text>
+      <text x="286" y="63" font-size="9" fill="#17242e" text-anchor="middle">sin fuga de info.</text>
+
+      <rect x="352" y="16" width="100" height="52" rx="4" fill="#fdf0dd" stroke="#d97606" stroke-width="1.2"/>
+      <text x="402" y="36" font-size="10.5" font-weight="bold" fill="#9a5b04" text-anchor="middle">4. Objetivo</text>
+      <text x="402" y="51" font-size="9" fill="#17242e" text-anchor="middle">entrega tardía</text>
+      <text x="402" y="63" font-size="9" fill="#17242e" text-anchor="middle">8,11 % positivos</text>
+
+      <rect x="468" y="16" width="100" height="52" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1.2"/>
+      <text x="518" y="36" font-size="10.5" font-weight="bold" fill="#123a5e" text-anchor="middle">5. Preproceso</text>
+      <text x="518" y="51" font-size="9" fill="#17242e" text-anchor="middle">imputar, escalar,</text>
+      <text x="518" y="63" font-size="9" fill="#17242e" text-anchor="middle">codificar</text>
+
+      <rect x="584" y="6" width="126" height="36" rx="4" fill="#123a5e"/>
+      <text x="647" y="22" font-size="10.5" font-weight="bold" fill="#fff" text-anchor="middle">6. Bosques</text>
+      <text x="647" y="35" font-size="9" fill="#cfe2f1" text-anchor="middle">logística · RF · MLP</text>
+      <rect x="584" y="46" width="126" height="36" rx="4" fill="#1e7a46"/>
+      <text x="647" y="62" font-size="10.5" font-weight="bold" fill="#fff" text-anchor="middle">7. Validación</text>
+      <text x="647" y="75" font-size="9" fill="#d6efdf" text-anchor="middle">umbral por VC + temporal</text>
+
+      <rect x="726" y="16" width="84" height="52" rx="4" fill="#e8f1f8" stroke="#123a5e" stroke-width="1.2"/>
+      <text x="768" y="36" font-size="10.5" font-weight="bold" fill="#123a5e" text-anchor="middle">8. Ganancia</text>
+      <text x="768" y="51" font-size="9" fill="#17242e" text-anchor="middle">lift 4,00×</text>
+      <text x="768" y="63" font-size="9" fill="#17242e" text-anchor="middle">top 10 %</text>
+
+      <rect x="816" y="16" width="80" height="52" rx="4" fill="#c0392b"/>
+      <text x="856" y="36" font-size="10.5" font-weight="bold" fill="#fff" text-anchor="middle">9. App</text>
+      <text x="856" y="51" font-size="9" fill="#fbe9e6" text-anchor="middle">Streamlit</text>
+      <text x="856" y="63" font-size="9" fill="#fbe9e6" text-anchor="middle">simulación</text>
+
+      <g stroke="#1c5c8f" stroke-width="1.4" fill="none" marker-end="url(#f2)">
+        <path d="M106,42 L118,42"/>
+        <path d="M222,42 L234,42"/>
+        <path d="M338,42 L350,42"/>
+        <path d="M454,42 L466,42"/>
+        <path d="M570,42 L582,42"/>
+        <path d="M712,24 L724,42"/>
+        <path d="M712,64 L724,42"/>
+        <path d="M812,42 L814,42"/>
+      </g>
+      <path d="M647,84 L647,104 L286,104 L286,72" stroke="#c0392b" stroke-width="1.3" fill="none" stroke-dasharray="4 3" marker-end="url(#f2)"/>
+      <text x="466" y="98" font-size="9" fill="#c0392b" text-anchor="middle">Hallazgo: el desempeño cae fuera del período de entrenamiento → recalibración con casos confirmados antes de operar</text>
+      <path d="M856,70 L856,132" stroke="#c0392b" stroke-width="1.6" fill="none" marker-end="url(#f2)"/>
+      <rect x="646" y="136" width="250" height="40" rx="4" fill="#fbe9e6" stroke="#c0392b" stroke-width="1"/>
+      <text x="771" y="151" font-size="9.5" fill="#c0392b" font-weight="bold" text-anchor="middle">Decisión operativa</text>
+      <text x="771" y="166" font-size="9" fill="#17242e" text-anchor="middle">La persona responsable revisa y firma;</text>
+      <text x="771" y="176" font-size="9" fill="#17242e" text-anchor="middle">el modelo ordena la cola, no sustituye el juicio.</text>
+    </svg>
+  
+    <h3 style="margin-top:4mm">Validación temporal (entrenamiento 2017 → prueba 2018)</h3>
+    <table>
+      <thead>
+        <tr><th>Modelo</th><th class="num">AUC en prueba aleatoria</th><th class="num">AUC temporal</th><th class="num">Exhaustividad temporal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Bosque aleatorio</td><td class="num">0,781</td><td class="num">0,668</td><td class="num">0,017</td></tr>
+        <tr><td>Red neuronal (MLP)</td><td class="num">0,748</td><td class="num">0,639</td><td class="num">0,056</td></tr>
+        <tr><td>Regresión logística</td><td class="num">0,698</td><td class="num">0,634</td><td class="num">0,192</td></tr>
+      </tbody>
+    </table>
+    <div class="nota roja" style="margin-top:1.6mm">
+      <b>El hallazgo que el equipo no esconde:</b> fuera del período de entrenamiento el desempeño cae y la
+      exhaustividad se desploma. El modelo no está listo para producción sin una recalibración con casos
+      confirmados; por eso el póster, el notebook y las dos interfaces declaran la misma limitación.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>
+    <h4>🔗 Enlaces públicos</h4>
+    <span class="enlace">Video de sustentación (YouTube): [PENDIENTE DE PUBLICACIÓN]</span>
+    <span class="enlace">Aplicación en Streamlit: [PENDIENTE DE PUBLICACIÓN]</span>
+    <span class="enlace">Notebook de Jupyter: [PENDIENTE DE PUBLICACIÓN]</span>
+    <span class="enlace">Repositorio del código: [PENDIENTE DE PUBLICACIÓN]</span>
+    <p style="margin-top:1.2mm;">Estos cuatro enlaces se pegan antes de la entrega en C Digital; el póster debe quedar con la URL real de cada entregable.</p>
+  </div>
+  <div>
+    <h4>🧪 Reproducibilidad</h4>
+    <ul>
+      <li><b>Notebook:</b> 30 celdas ejecutadas, con salidas y figuras embebidas.</li>
+      <li><b>Artefactos:</b> preprocesador y los tres modelos serializados (<code>.joblib</code>), más métricas, validación temporal, ganancia acumulada, coeficientes e importancia por permutación en CSV.</li>
+      <li><b>App:</b> <code>streamlit run app/app.py</code> con <code>app/requirements.txt</code> y versiones fijadas.</li>
+      <li><b>Datos:</b> dataset público Brazilian E-Commerce (Olist), 9 tablas, 250 MB, descargadas del espejo público de Hugging Face.</li>
+    </ul>
+  </div>
+  <div>
+    <h4>📚 Referencias</h4>
+    <ul class="refs">
+      <li>Corporación Favorita. (2021). <i>Store sales: Time series forecasting</i> [Conjunto de datos]. Kaggle.</li>
+      <li>Olist. (2018). <i>Brazilian E-Commerce public dataset by Olist</i> [Conjunto de datos]. Kaggle.</li>
+      <li>Olist. (2018). <i>Marketing funnel by Olist</i> [Conjunto de datos]. Kaggle.</li>
+      <li>Tiwari, S. (2019). <i>DataCo smart supply chain for big data analysis</i> [Conjunto de datos]. Kaggle.</li>
+      <li>Breiman, L. (2001). Random forests. <i>Machine Learning, 45</i>(1), 5–32. https://doi.org/10.1023/A:1010933404324</li>
+      <li>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825–2830.</li>
+      <li>Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. <i>Computing in Science &amp; Engineering, 9</i>(3), 90–95.</li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

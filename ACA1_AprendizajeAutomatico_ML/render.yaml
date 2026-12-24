@@ -1,0 +1,24 @@
+# Blueprint de Render para el ACA 1 de Aprendizaje Automático.
+#
+# Un solo servicio web con Docker que expone:
+#   · la interfaz Svelte 5 compilada (raíz del dominio)
+#   · la API de inferencia (/api/meta, /api/predict)
+#
+# La URL del dominio queda en la variable de entorno VITE_API_URL para que el
+# frontend apunte al mismo origen (sin CORS y sin dos dominios).
+#
+# Uso:  https://render.com/docs/blueprint  →  New → Apply a Blueprint
+
+services:
+  - type: web
+    name: aca1-riesgo-entrega-tardia
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/salud
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    # En el plan gratuito no se puede fijar el tamaño de la instancia;
+    # el consumo real medido de esta app es de 386 MiB.

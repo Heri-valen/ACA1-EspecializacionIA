@@ -1,0 +1,199 @@
+{
+  "valor_items": {
+    "min": 11.99,
+    "max": 990.0,
+    "mediana": 86.5,
+    "media": 137.0400013475692
+  },
+  "flete": {
+    "min": 7.39,
+    "max": 104.24619999999994,
+    "mediana": 17.17,
+    "media": 22.785797657302787
+  },
+  "peso_total": {
+    "min": 91.69000000000005,
+    "max": 22350.0,
+    "mediana": 750.0,
+    "media": 2386.472437027055
+  },
+  "volumen_total": {
+    "min": 0.352,
+    "max": 135.65785999999952,
+    "mediana": 7.25,
+    "media": 17.329062216233027
+  },
+  "n_items": {
+    "min": 1.0,
+    "max": 3.0,
+    "mediana": 1.0,
+    "media": 1.1422100134756918
+  },
+  "n_vendedores": {
+    "min": 1.0,
+    "max": 2.0,
+    "mediana": 1.0,
+    "media": 1.01390069451643
+  },
+  "fotos_prom": {
+    "min": 1.0,
+    "max": 8.0,
+    "mediana": 2.0,
+    "media": 2.2509362021302572
+  },
+  "payment_value": {
+    "min": 21.43,
+    "max": 1042.51,
+    "mediana": 103.86,
+    "media": 158.34215551109682
+  },
+  "payment_installments": {
+    "min": 1.0,
+    "max": 10.0,
+    "mediana": 2.0,
+    "media": 2.92330178606599
+  },
+  "distancia_km": {
+    "min": 5.717720477364982,
+    "max": 2483.5044972231835,
+    "mediana": 433.85440944332527,
+    "media": 600.7488465334758
+  },
+  "dias_promesa": {
+    "min": 6.053567476851852,
+    "max": 50.21146782407407,
+    "mediana": 23.23087962962963,
+    "media": 23.736342826905506
+  },
+  "dias_aprobacion": {
+    "min": 0.0,
+    "max": 3.7411857638888844,
+    "mediana": 0.014305555555555556,
+    "media": 0.4282332547185207
+  },
+  "hora": {
+    "min": 0.0,
+    "max": 23.0,
+    "mediana": 15.0,
+    "media": 14.773027884316368
+  },
+  "dia_semana": {
+    "min": 0.0,
+    "max": 6.0,
+    "mediana": 3.0,
+    "media": 2.7564942469161395
+  },
+  "mes": {
+    "min": 1.0,
+    "max": 12.0,
+    "mediana": 6.0,
+    "media": 6.031045921011714
+  },
+  "es_quinta": {
+    "min": 0.0,
+    "max": 1.0,
+    "mediana": 0.0,
+    "media": 0.06258940603296362
+  },
+  "dias_al_viernes": {
+    "min": 0.0,
+    "max": 6.0,
+    "mediana": 3.0,
+    "media": 2.853425935523997
+  },
+  "retraso_hist_vendedor": {
+    "min": 0.0,
+    "max": 0.16666666666666666,
+    "mediana": 0.000594059405940594,
+    "media": 0.009578512108544822
+  },
+  "dias_preparacion_vendedor": {
+    "min": 0.017444707879591882,
+    "max": 25.186930401234576,
+    "mediana": 0.37630404865649963,
+    "media": 1.8430466507399303
+  },
+  "pedidos_vendedor_14d": {
+    "min": 0.0,
+    "max": 108.0,
+    "mediana": 6.0,
+    "media": 15.008116512905566
+  },
+  "categorias_disponibles": {
+    "product_category_name": [
+      "automotivo",
+      "beleza_saude",
+      "brinquedos",
+      "cama_mesa_banho",
+      "cool_stuff",
+      "esporte_lazer",
+      "ferramentas_jardim",
+      "informatica_acessorios",
+      "moveis_decoracao",
+      "otras_categorias",
+      "relogios_presentes",
+      "telefonia",
+      "utilidades_domesticas"
+    ],
+    "payment_type": [
+      "boleto",
+      "credit_card",
+      "debit_card",
+      "not_defined",
+      "voucher"
+    ],
+    "customer_state": [
+      "AC",
+      "AL",
+      "AM",
+      "AP",
+      "BA",
+      "CE",
+      "DF",
+      "ES",
+      "GO",
+      "MA",
+      "MG",
+      "MS",
+      "MT",
+      "PA",
+      "PB",
+      "PE",
+      "PI",
+      "PR",
+      "RJ",
+      "RN",
+      "RO",
+      "RR",
+      "RS",
+      "SC",
+      "SE",
+      "SP",
+      "TO"
+    ],
+    "seller_state": [
+      "AM",
+      "BA",
+      "CE",
+      "DF",
+      "ES",
+      "GO",
+      "MA",
+      "MG",
+      "MS",
+      "MT",
+      "PA",
+      "PB",
+      "PE",
+      "PI",
+      "PR",
+      "RJ",
+      "RN",
+      "RO",
+      "RS",
+      "SC",
+      "SE",
+      "SP"
+    ]
+  }
+}

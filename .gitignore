@@ -1,0 +1,22 @@
+# Ignoring
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+
+# The public Olist dataset: recovered from the public Hugging Face mirror.
+datos/
+
+# npm dependencies.
+node_modules/
+.vite/
+
+# Delivery package: it contains the repository itself.
+*.zip
+
+# Secrets: never uploaded to the repository.
+.streamlit/secrets.toml
+.env

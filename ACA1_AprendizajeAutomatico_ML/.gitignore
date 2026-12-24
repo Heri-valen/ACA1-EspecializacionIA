@@ -1,0 +1,20 @@
+# Entornos y dependencias que se reconstruyen, no se versionan.
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+
+# Dataset público: se descarga desde el espejo de Hugging Face.
+# Cached de una entrega a otra.
+datos/
+
+# Dependencias de npm.
+frontend_svelte/node_modules/
+frontend_svelte/.vite/
+
+# Secretos: nunca subirlos al repositorio.
+.streamlit/secrets.toml
+.env

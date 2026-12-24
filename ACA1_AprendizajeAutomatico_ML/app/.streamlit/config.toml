@@ -1,0 +1,23 @@
+# Tema visual de la aplicación Streamlit del ACA 1.
+# Paleta alineada con el frontend Svelte, para que las dos interfaces
+# se reconozcan como el mismo producto.
+# Referencia: https://docs.streamlit.io/develop/concepts/configuration/theming
+
+[theme]
+base = "light"
+primaryColor = "#123a5e"
+backgroundColor = "#f4f7fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#17242e"
+font = "sans serif"
+
+[server]
+headless = true
+runOnSave = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+showSidebarNavigation = false
