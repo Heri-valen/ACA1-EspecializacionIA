@@ -38,6 +38,7 @@ Amazon Textract no existe en `sa-east-1` y obliga a ejecutar el OCR en
 | `Guion_Video_ACA1_ESP326.docx` / `.pdf` | Guion cronometrado de 5:00 (676 palabras a 135 ppm) con reparto de turnos entre los 5 integrantes |
 | `build_aca_nube.py`, `generar_figura_arquitectura.py`, `apa_docx.py` | Código que regenera el documento y la figura |
 | `investigacion/aws_servicios_precios.md` | Informe de investigación: 65 URL y 99 filas de precios, con su fuente |
+| `investigacion/marco-normativo-IA-ADRES.md` | Marco normativo aplicable (Ley 1581 de 2012, Circular Externa 002 de 2024 de la SIC, Guía ética DNP 2025), con sus fuentes verificadas |
 
 > **Antes de entregar:** el documento tiene el marcador
 > `[ENLACE DE YOUTUBE — PENDIENTE]` en el apartado «Video de sustentación». Hay
