@@ -1,4 +1,4 @@
-# ACA 1 · Computación en la nube para sistemas inteligentes (ESP326, Grupo 5)
+# ACA 1 · Computación en la nube para sistemas inteligentes (ESP326, Grupo 22)
 
 Corporación Unificada Nacional de Educación Superior — CUN
 Escuela de Ingeniería · Especialización en Inteligencia Artificial
