@@ -7,7 +7,24 @@ páginas oficiales de cada proveedor (consultadas el 23 de diciembre de 2026);
 al final se indica la fuente de cada cifra.
 
 **Repositorio publicado:** <https://github.com/Heri-valen/ACA1-EspecializacionIA>
-(publico, rama `main`).
+(publico, rama `main`). La rama `aca1-aprendizaje-automatico` contiene solo este
+proyecto, con el proyecto en la raíz, que es lo que consumen los despliegues.
+
+**Despliegue en AWS ya realizado** (23 de diciembre de 2026, cuenta
+`156576765268`, región `us-east-2`):
+
+| Componente | Dónde | Estado |
+|---|---|---|
+| API de inferencia | <https://ac-0dd14f034dd941998d9bf5ddcbf6f3e5.ecs.us-east-2.on.aws> | **ACTIVA** (ECS Express Mode sobre Fargate) |
+| Imagen del contenedor | `156576765268.dkr.ecr.us-east-2.amazonaws.com/aca1-riesgo:latest` | Publicada (linux/amd64) |
+| Frontend Svelte | AWS Amplify Hosting | Pendiente de crear en la consola |
+| Aplicación Streamlit | Streamlit Community Cloud | Pendiente de crear en la consola |
+
+Comprobaciones hechas sobre la URL pública: `/api/salud` responde con los tres
+modelos, la SPA responde 200 con su título, los assets y las figuras cargan, y
+`/api/predict` devuelve **las mismas probabilidades** que la ejecución local
+(0,5189820709155529 logística · 0,2992334363632427 bosque · 0,014432236514624042
+MLP).
 
 ---
 
@@ -196,6 +213,13 @@ con `aws ecs create-express-gateway-service` → imprime la URL pública.
 
 El servicio queda así: puerto 8000, `PORT=8000`, *health check* en `/api/salud`,
 mínimo 1 tarea y máximo 2, 0,5 vCPU y 1 GB de memoria.
+
+> **Arquitectura de la imagen:** el script compila con
+> `--platform linux/amd64` a propósito. Fargate en `us-east-2` corre X86_64, y
+> si la imagen se compila para arm64 (lo que hace Docker Desktop por defecto
+> en un Mac con Apple Silicon) la tarea arranca y muere con
+> `exec /usr/bin/sh: exec format error`. El diagnóstico está en los logs del
+> grupo `/aws/ecs/default/aca1-riesgo-0d74`.
 
 > El pipeline automático por GitHub Actions queda en
 > `.github/workflows/deploy-ecs-express.yml` (construye, publica en ECR y

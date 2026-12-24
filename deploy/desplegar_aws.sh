@@ -67,7 +67,12 @@ aws ecr get-login-password --region "${REGION}" \
 # 4. Construcción y publicación de la imagen
 # --------------------------------------------------------------------------- #
 echo "==> Construyendo la imagen (contexto: ${RAIZ})..."
-docker build -f "${RAIZ}/deploy/Dockerfile" -t "${IMAGEN_LOCAL}:latest" "${RAIZ}"
+# La imagen se compila para linux/amd64 a propósito. Fargate en us-east-2 corre
+# X86_64 por defecto: si la imagen se compila para arm64 (que es lo que hace
+# Docker Desktop en un Mac con Apple Silicon), la tarea arranca y muere con
+# "exec /usr/bin/sh: exec format error".
+docker build --platform linux/amd64 \
+  -f "${RAIZ}/deploy/Dockerfile" -t "${IMAGEN_LOCAL}:latest" "${RAIZ}"
 
 echo "==> Publicando la imagen en ECR..."
 docker tag "${IMAGEN_LOCAL}:latest" "${REGISTRO}:latest"
