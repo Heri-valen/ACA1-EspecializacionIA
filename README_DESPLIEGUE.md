@@ -93,7 +93,7 @@ ACA1-EspecializacionIA/                   ← raíz de la rama aca1-aprendizaje-
 ```
 
 > En la rama `main` del repositorio conviven los dos ACA 1 (este y el del
-> Grupo 5). Esta rama `aca1-aprendizaje-automatico` contiene **solo** el
+> Grupo 22). Esta rama `aca1-aprendizaje-automatico` contiene **solo** el
 > proyecto de Aprendizaje Automático, con el proyecto en la raíz, que es lo que
 > espera Amplify (Root directory `frontend_svelte`) y Streamlit Community
 > Cloud (`app/app.py`).
