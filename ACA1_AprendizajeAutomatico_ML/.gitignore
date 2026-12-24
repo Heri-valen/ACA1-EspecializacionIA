@@ -15,6 +15,9 @@ datos/
 frontend_svelte/node_modules/
 frontend_svelte/.vite/
 
+# La interfaz Svelte se compila en el despliegue (Docker / Amplify).
+frontend_svelte/dist/
+
 # Secretos: nunca subirlos al repositorio.
 .streamlit/secrets.toml
 .env
