@@ -14,6 +14,9 @@ datos/
 node_modules/
 .vite/
 
+# La interfaz Svelte se compila en el despliegue (Docker / Amplify).
+frontend_svelte/dist/
+
 # Delivery package: it contains the repository itself.
 *.zip
 

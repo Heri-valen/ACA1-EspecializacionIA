@@ -1,6 +1,10 @@
 <script>
   import { onMount } from 'svelte'
 
+  // Origen de la API. Vacío = mismo origen (el backend sirve el front).
+  // Con VITE_API_URL = https://<backend> el front vive en otro servicio.
+  const API_BASE = import.meta.env.VITE_API_URL ?? ''
+
   // ---------------------------------------------------------------------------
   // Metadatos de las variables: etiqueta visible, tipo y explicación.
   // ---------------------------------------------------------------------------
@@ -127,7 +131,7 @@
     aplicarTema()
 
     try {
-      const respuesta = await fetch('/api/meta')
+      const respuesta = await fetch(`${API_BASE}/api/meta`)
       if (!respuesta.ok) throw new Error('La API no respondió con los metadatos del proyecto.')
       meta = await respuesta.json()
       // Valores por defecto: la mediana observada en el corpus.
@@ -162,7 +166,7 @@
     calculando = true
     error = null
     try {
-      const respuesta = await fetch('/api/predict', {
+      const respuesta = await fetch(`${API_BASE}/api/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...valores, ...categorias })
